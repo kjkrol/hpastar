@@ -5,6 +5,17 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [v1.6.3]
+
+### Added
+
+- Tests: a graph of states strewn unevenly over the plane, dense in patches and sparse between
+  them, each joined both ways to its nearest, up to 32, some steps reaching past a cluster's
+  side to clusters not beside their own, several states at one coordinate, a ring of walls no
+  step crosses: its routes cost within the bound of A*'s and walk its own steps, `Reaches` as
+  A*, a state changed built again as a hierarchy built from nothing, a file saved and loaded
+  the same hierarchy and the same routes.
+
 ## [v1.6.2]
 
 ### Changed
