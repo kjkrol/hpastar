@@ -4,7 +4,7 @@
   <img src=".github/docs/img/logo.png" alt="kjkrol/hpastar Logo" width="100">
   <br>
     <a href="https://go.dev">
-    <img src="https://img.shields.io/badge/Go-1.25+-00ADD8?style=flat-square&logo=go" alt="Go Version">
+    <img src="https://img.shields.io/badge/Go-1.27.5+-00ADD8?style=flat-square&logo=go" alt="Go Version">
   </a>
   <a href="https://pkg.go.dev/github.com/kjkrol/hpastar">
     <img src="https://img.shields.io/badge/GoDoc-Reference-007d9c?style=flat-square&logo=go" alt="GoDoc">
@@ -35,7 +35,7 @@ pathfinder, a puzzle solver or a planner alike.
 
 ## Installation
 
-hpastar requires **Go 1.25** or newer and depends on nothing but the standard library.
+hpastar requires **Go 1.27.5** or newer and depends on nothing but the standard library.
 
 ```bash
 go get github.com/kjkrol/hpastar
