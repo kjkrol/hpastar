@@ -487,13 +487,14 @@ func TestHierarchy_ALevelAboveIsBuiltOverTheLevelBelow(t *testing.T) {
 	}
 }
 
-// boundByAStar checks the climb's routes against A*'s over pairs: walkable from from to to, each
-// at most worst times the cheapest and on average at most 1.04; it reports the ratios
-func boundByAStar(t *testing.T, m *testmap.Map, h asked[int], g graph.Implicit[int], pairs [][2]int,
+// boundByAStar checks the climb's routes against A*'s over pairs of g's size states: walkable
+// from from to to, each at most worst times the cheapest and on average at most 1.04; it reports
+// the ratios
+func boundByAStar(t *testing.T, size int, h asked[int], g graph.Implicit[int], pairs [][2]int,
 	worst float64) (mean, most float64) {
 	t.Helper()
-	exact := astar.New[int](g.Heuristic, dict.NewIndexedSlice(m.W*m.H, testmap.Identity), 0)
-	dst := make([]int, m.W*m.H)
+	exact := astar.New[int](g.Heuristic, dict.NewIndexedSlice(size, testmap.Identity), 0)
+	dst := make([]int, size)
 	found := 0
 	var path []int
 	for _, p := range pairs {
@@ -570,7 +571,7 @@ func TestHierarchy_RoutesCostWithinABoundOfAStar(t *testing.T) {
 				t.Fatalf("%d levels, want %d", len(h.levels), c.levels)
 			}
 			pairs := m.Pairs(c.seed+10, c.pairs, 64, c.far)
-			mean, most := boundByAStar(t, m, h, m.Graph(), pairs, c.worst)
+			mean, most := boundByAStar(t, m.W*m.H, h, m.Graph(), pairs, c.worst)
 			t.Logf("%d²: levels %d, clusters %v, nodes %v, %.1f MB (trees %.1f MB); "+
 				"cost ratio mean %.4f, worst %.4f", c.size, len(h.levels),
 				clustersByLevel(h.Hierarchy), nodesByLevel(h.Hierarchy),
@@ -996,7 +997,7 @@ func TestHierarchy_RoutesOnAHexGrid(t *testing.T) {
 	g := m.Hex()
 	h := testHierarchy(g)
 	h.Build(math.MaxInt)
-	mean, most := boundByAStar(t, m, h, g, m.Pairs(12, 80, 48, math.Inf(1)), 1.15)
+	mean, most := boundByAStar(t, m.W*m.H, h, g, m.Pairs(12, 80, 48, math.Inf(1)), 1.15)
 	t.Logf("hex 160²: levels %d, nodes %v; cost ratio mean %.4f, worst %.4f",
 		len(h.levels), nodesByLevel(h.Hierarchy), mean, most)
 }
@@ -1015,7 +1016,7 @@ func TestHierarchy_RoutesOnATorus(t *testing.T) {
 	if seams == 0 {
 		t.Fatal("no twin across the seams of the torus")
 	}
-	mean, most := boundByAStar(t, m, h, m.Graph(), m.Pairs(13, 80, 48, math.Inf(1)), 1.15)
+	mean, most := boundByAStar(t, m.W*m.H, h, m.Graph(), m.Pairs(13, 80, 48, math.Inf(1)), 1.15)
 	t.Logf("torus 192²: levels %d, nodes %v; cost ratio mean %.4f, worst %.4f",
 		len(h.levels), nodesByLevel(h.Hierarchy), mean, most)
 }
@@ -1331,7 +1332,7 @@ func TestHierarchy_ClosePairsCostWithinABound(t *testing.T) {
 			pairs = append(pairs, [2]int{a, b})
 		}
 	}
-	mean, most := boundByAStar(t, m, h, m.Graph(), pairs, 1.10)
+	mean, most := boundByAStar(t, m.W*m.H, h, m.Graph(), pairs, 1.10)
 	t.Logf("close pairs on 1024²: cost ratio mean %.4f, worst %.4f", mean, most)
 }
 

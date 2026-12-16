@@ -240,3 +240,31 @@ func TestMaps_BarsSpareClass0AndNest(t *testing.T) {
 		t.Fatalf("%.3f of the states within barred, want about 0.3", got)
 	}
 }
+
+func TestIrregular_IsReproducibleBySeedAndStepsBothWays(t *testing.T) {
+	a, b := NewIrregular(3, 3000, 64, 64), NewIrregular(3, 3000, 64, 64)
+	if !slices.Equal(a.X, b.X) || !slices.Equal(a.near, b.near) {
+		t.Fatal("two graphs from seed 3 differ")
+	}
+	var fwd, bwd []graph.Transition[int]
+	for s := range len(a.X) {
+		if len(a.Neighbours(s)) > MaxDegree {
+			t.Fatalf("%d neighbours of %d, past %d", len(a.Neighbours(s)), s, MaxDegree)
+		}
+		x, y, _ := a.Coords(s)
+		if a.Share[s] > 0 && !slices.Contains(a.States(x, y, nil), s) {
+			t.Fatalf("%d is not among the states at its coordinate", s)
+		}
+		fwd = a.Forward(s, s, fwd)
+		for _, st := range fwd {
+			if !slices.Contains(a.Neighbours(st.To), int32(s)) {
+				t.Fatalf("%d steps to %d, which is not joined back", s, st.To)
+			}
+			bwd = a.Backward(st.To, st.To, bwd)
+			k := slices.IndexFunc(bwd, func(b graph.Transition[int]) bool { return b.To == s })
+			if k < 0 || bwd[k].Cost != st.Cost {
+				t.Fatalf("the step %d->%d is not mirrored backward at its cost", s, st.To)
+			}
+		}
+	}
+}
