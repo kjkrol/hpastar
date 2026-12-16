@@ -16,8 +16,7 @@ jobs:
     - name: Set up Go
       uses: actions/setup-go@v5
       with:
-        go-version: '1.25'
-        check-latest: true
+        go-version-file: go.mod
         cache: true
 
     - name: Vet
@@ -37,8 +36,7 @@ jobs:
     - name: Set up Go
       uses: actions/setup-go@v5
       with:
-        go-version: '1.27'
-        check-latest: true
+        go-version-file: go.mod
         cache: true
 
     - name: Vet

@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [v1.6.2]
+
+### Changed
+
+- Go 1.27.5 is the oldest version supported, up from 1.25.0; CI runs both builds on it.
+
 ## [v1.6.1]
 
 ### Fixed
